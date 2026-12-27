@@ -50,8 +50,6 @@ export const PROFILE = {
   location: 'New Delhi, India',
   coords: '28.6139° N, 77.2090° E',
   email: 'bhavyarattan21@gmail.com',
-  phone: '+91 76784 57008',
-  phoneHref: 'tel:+917678457008',
   github: 'https://github.com/bhavyarattan21',
   githubHandle: 'bhavyarattan21',
   linkedin: 'https://www.linkedin.com/in/Bhavya-bca',

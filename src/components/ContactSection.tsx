@@ -97,10 +97,10 @@ export function ContactSection() {
             <ArrowUpRight className="h-4 w-4 group-hover:text-[var(--accent)] transition-colors" />
           </a>
           <a
-            href={PROFILE.phoneHref}
+            href={`mailto:${PROFILE.email}`}
             className="group flex items-center justify-between py-2 text-[var(--footer-muted)] hover:text-[var(--footer-ink)] transition-colors"
           >
-            <span>TEL / {PROFILE.phone}</span>
+            <span>EMAIL / {PROFILE.email}</span>
             <ArrowUpRight className="h-4 w-4 group-hover:text-[var(--accent)] transition-colors" />
           </a>
         </div>
