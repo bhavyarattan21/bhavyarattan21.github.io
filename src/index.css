@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Midnight + Electric Lime (Default Dark Mode) */
+:root,
+html[data-theme="dark"] {
+  --bg: #111410;
+  --bg-alt: #181d17;
+  --bg-card: #20271f;
+  --bg-code: #0b0e0a;
+  --ink: #e8e9df;
+  --ink-muted: #a6ac9d;
+  --ink-faint: #858b7d;
+  --rule: rgba(232, 233, 223, 0.13);
+  --rule-strong: rgba(232, 233, 223, 0.28);
+  --accent: #c5f467;
+  --accent-ink: #111410;
+  --accent-soft: rgba(197, 244, 103, 0.14);
+  --chart-secondary: #858b7d;
+  --footer-bg: #0b0e0a;
+  --footer-ink: #e8e9df;
+  --footer-muted: #858b7d;
+  --grain-blend: screen;
+  --grain-opacity: 0.038;
+}
+
+/* Crisp Botanical Paper + Electric Lime (Light Mode) */
+html[data-theme="light"] {
+  --bg: #f3f5ee;
+  --bg-alt: #e8ecdf;
+  --bg-card: #fafbf7;
+  --bg-code: #141912;
+  --ink: #141912;
+  --ink-muted: #4c5545;
+  --ink-faint: #6c7564;
+  --rule: rgba(20, 25, 18, 0.14);
+  --rule-strong: rgba(20, 25, 18, 0.3);
+  --accent: #4c7800;
+  --accent-ink: #f3f5ee;
+  --accent-soft: rgba(141, 204, 24, 0.18);
+  --chart-secondary: #75806c;
+  --footer-bg: #111410;
+  --footer-ink: #e8e9df;
+  --footer-muted: #858b7d;
+  --grain-blend: multiply;
+  --grain-opacity: 0.035;
+}
+
+/* Keep iconic electric lime highlight inside dark footer in both modes */
+html[data-theme="light"] footer#contact {
+  --accent: #c5f467;
+  --accent-ink: #111410;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-display);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background: #c5f467;
+    color: #111410;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+  }
+}
+
+.paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.rule-t { border-top: 1px solid var(--rule); }
+.rule-b { border-bottom: 1px solid var(--rule); }
+.rule-l { border-left: 1px solid var(--rule); }
+.rule-r { border-right: 1px solid var(--rule); }
+.rule-all { border: 1px solid var(--rule); }
+
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--rule-strong);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 26s linear infinite;
+}
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 22s linear infinite;
+}
